@@ -1,21 +1,19 @@
-import TextRotator from "./TextRotator";
-import { portfolioConfig } from "@/config/portfolio.config";
+import Link from "next/link";
+import { buttonVariants } from "./ui/button";
+import type { Dictionary } from "@/config/dictionaries";
+import { siteConfig } from "@/config/site.config";
 
-const HeroTexts = () => {
-  // Get the name parts
-  const nameParts = portfolioConfig.name.split(" ");
-  const firstName = nameParts[0];
-  const middleName = nameParts.length > 2 ? nameParts[1] : "";
-  const lastName = nameParts.length > 2 ? nameParts[2] : nameParts[1];
+const HeroTexts = ({ t }: { t: Dictionary }) => (
+  <>
+    <h1 className="name_underline text-[clamp(3rem,7vw,6rem)] leading-none">
+      {siteConfig.name}
+    </h1>
+    <p className="text-2xl font-medium max-sm:text-xl">{t.tagline}</p>
+    <p className="max-w-xl text-lg text-muted-foreground">{t.intro}</p>
+    <Link href="/contact" className={buttonVariants({ size: "lg" })}>
+      {t.contact.heading}
+    </Link>
+  </>
+);
 
-  return (
-    <>
-      <h3 className="font-poppins text-2xl max-sm:text-xl">Hi 👋</h3>
-      <h1 className="font-rubik text-8xl name_underline text-primary max-sm:text-6xl ">
-        {firstName} {middleName} <br /> {lastName} .
-      </h1>
-      <TextRotator />
-    </>
-  );
-};
 export default HeroTexts;

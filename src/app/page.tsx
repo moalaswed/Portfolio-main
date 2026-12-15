@@ -1,36 +1,31 @@
-import SocialLinks from "@/components/SocialLinks";
-import HeroTexts from "@/components/HeroTexts";
 import HeroImage from "@/components/HeroImage";
-import GithubBtn from "@/components/animation/GithubBtn";
+import HeroTexts from "@/components/HeroTexts";
+import SocialLinks from "@/components/SocialLinks";
 import FramerWrapper from "@/components/animation/FramerWrapper";
+import { getDictionary } from "@/lib/locale";
 
+export default async function Home() {
+  const t = await getDictionary();
 
-export default function Home() {
   return (
     <>
       {/* LEFT SIDE  */}
       <FramerWrapper
-        className=" h-full w-auto flex flex-col justify-start gap-4"
+        className="flex flex-col items-start gap-6 lg:flex-1 lg:self-center"
         y={0}
         x={-100}
       >
-        <HeroTexts />
-        <div className="h-fit w-full p-3 sm:p-4 flex flex-wrap gap-3 sm:gap-4 max-sm:justify-center">
-          <SocialLinks />
-        </div>
+        <HeroTexts t={t} />
+        <SocialLinks />
       </FramerWrapper>
-      {/* RIGHT SIDE image  */}
+      {/* RIGHT SIDE  */}
       <FramerWrapper
-        className="h-full w-[47%] relative block   max-lg:hidden"
+        className="w-[45%] self-center max-lg:hidden"
         y={0}
         x={100}
       >
-        {/* IMAGE  */}
         <HeroImage />
       </FramerWrapper>
-
-      {/* GITHUB BUTTON  */}
-      <GithubBtn />
     </>
   );
 }

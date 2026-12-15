@@ -19,7 +19,11 @@ import {
   useRef,
   useState,
 } from 'react';
+import Link from 'next/link';
 import { cn } from '@/lib/utils';
+
+// framer-motion's types for wrapped components reject MotionValue styles
+const MotionLink = motion(Link) as unknown as typeof motion.a;
 
 const DOCK_HEIGHT = 128;
 const DEFAULT_MAGNIFICATION = 80;
@@ -27,6 +31,7 @@ const DEFAULT_DISTANCE = 150;
 const DEFAULT_PANEL_HEIGHT = 64;
 
 type DockProps = {
+  label: string;
   children: React.ReactNode;
   className?: string;
   distance?: number;
@@ -35,6 +40,9 @@ type DockProps = {
   spring?: SpringOptions;
 };
 type DockItemProps = {
+  href: string;
+  label: string;
+  isActive?: boolean;
   className?: string;
   children: React.ReactNode;
 };
@@ -73,6 +81,7 @@ function useDock() {
 }
 
 function Dock({
+  label,
   children,
   className,
   spring = { mass: 0.1, stiffness: 150, damping: 12 },
@@ -108,12 +117,12 @@ function Dock({
           mouseX.set(Infinity);
         }}
         className={cn(
-          'mx-auto flex w-fit gap-1 sm:gap-4 rounded-2xl border border-white/70 bg-slate-100/75 px-2 sm:px-4 shadow-lg shadow-slate-900/10 backdrop-blur-xl dark:border-neutral-700/70 dark:bg-neutral-900/75',
+          'mx-auto flex w-fit gap-1 sm:gap-4 px-2 sm:px-4',
           className
         )}
         style={{ height: panelHeight }}
-        role='toolbar'
-        aria-label='Application dock'
+        role='navigation'
+        aria-label={label}
       >
         <DockProvider value={{ mouseX, spring, distance, magnification }}>
           {children}
@@ -123,8 +132,8 @@ function Dock({
   );
 }
 
-function DockItem({ children, className }: DockItemProps) {
-  const ref = useRef<HTMLDivElement>(null);
+function DockItem({ href, label, isActive, children, className }: DockItemProps) {
+  const ref = useRef<HTMLAnchorElement>(null);
 
   const { distance, magnification, mouseX, spring } = useDock();
 
@@ -144,25 +153,25 @@ function DockItem({ children, className }: DockItemProps) {
   const width = useSpring(widthTransform, spring);
 
   return (
-    <motion.div
+    <MotionLink
       ref={ref}
+      href={href}
+      aria-label={label}
+      aria-current={isActive ? 'page' : undefined}
       style={{ width }}
       onHoverStart={() => isHovered.set(1)}
       onHoverEnd={() => isHovered.set(0)}
       onFocus={() => isHovered.set(1)}
       onBlur={() => isHovered.set(0)}
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center',
+        'relative inline-flex shrink-0 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
         className
       )}
-      tabIndex={0}
-      role='button'
-      aria-haspopup='true'
     >
       {Children.map(children, (child) =>
         cloneElement(child as React.ReactElement, { width, isHovered })
       )}
-    </motion.div>
+    </MotionLink>
   );
 }
 
@@ -188,7 +197,7 @@ function DockLabel({ children, className, ...rest }: DockLabelProps) {
           exit={{ opacity: 0, y: 0 }}
           transition={{ duration: 0.2 }}
           className={cn(
-            'absolute -top-6 left-1/2 w-fit whitespace-pre rounded-md border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs text-neutral-700 dark:border-neutral-900 dark:bg-neutral-800 dark:text-white',
+            'absolute -top-6 left-1/2 w-fit whitespace-pre rounded-md border bg-muted px-2 py-0.5 text-xs text-foreground',
             className
           )}
           role='tooltip'

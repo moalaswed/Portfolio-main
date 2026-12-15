@@ -24,8 +24,7 @@ module.exports = {
     },
     extend: {
       fontFamily:{
-        poppins: ['var(--font-poppins)'],
-        rubik: ['var(--font-rubik)']
+        sans: ['var(--font-archivo)', 'var(--font-arabic)', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

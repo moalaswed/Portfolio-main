@@ -1,65 +1,43 @@
 import { cn } from "@/lib/utils";
-import {
-  Facebook,
-  Linkedin,
-  Send,
-  Github,
-} from "lucide-react";
+import { Facebook } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { buttonVariants } from "./ui/button";
 import Link from "next/link";
 import FramerWrapper from "./animation/FramerWrapper";
-import { portfolioConfig } from "@/config/portfolio.config";
+import { siteConfig } from "@/config/site.config";
 
 const SocialLinks = () => {
   const links = [
     {
-      name: "Facebook",
-      link: portfolioConfig.socialLinks.facebook,
-      icon: <Facebook />,
-    },
-    {
-      name: "Telegram",
-      link: portfolioConfig.socialLinks.telegram,
-      icon: <Send />,
-    },
-    {
-      name: "Linkedin",
-      link: portfolioConfig.socialLinks.linkedin,
-      icon: <Linkedin />,
-    },
-    {
       name: "WhatsApp",
-      link: portfolioConfig.socialLinks.whatsapp,
+      link: siteConfig.contact.whatsapp,
       icon: <FaWhatsapp size={20} />,
     },
     {
-      name: "Github",
-      link: portfolioConfig.socialLinks.github,
-      icon: <Github />,
+      name: "Facebook",
+      link: siteConfig.contact.facebook,
+      icon: <Facebook />,
     },
-  ];
-  return (
-    <>
-      {links.map((itm, indx) => {
-        const timing = 0.55 + indx * 0.125;
+  ].filter((item) => item.link);
 
-        return (
-          <FramerWrapper key={indx} delay={timing} y={50}>
-            <Link
-              target="_blank"
-              rel="noopener noreferrer"
-              href={itm.link}
-              className={cn(
-                buttonVariants({ variant: "outline", size: "icon" })
-              )}
-            >
-              {itm.icon}
-            </Link>
-          </FramerWrapper>
-        );
-      })}
-    </>
+  if (links.length === 0) return null;
+
+  return (
+    <div className="flex flex-wrap gap-3">
+      {links.map((item, index) => (
+        <FramerWrapper key={item.name} delay={0.55 + index * 0.125} y={50}>
+          <Link
+            target="_blank"
+            rel="noopener noreferrer"
+            href={item.link}
+            aria-label={item.name}
+            className={cn(buttonVariants({ variant: "outline", size: "icon" }))}
+          >
+            {item.icon}
+          </Link>
+        </FramerWrapper>
+      ))}
+    </div>
   );
 };
 

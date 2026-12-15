@@ -1,117 +1,71 @@
-"use client"
+"use client";
+
 import { cn } from "@/lib/utils";
-
-
 import {
-  FolderGit2,
-  GraduationCap,
+  Code2,
+  FolderOpen,
   HomeIcon,
-  LightbulbIcon,
+  Layers,
   Mail,
-  MoreHorizontal,
- 
-  User,
-} from 'lucide-react';
-
-import { Dock, DockIcon, DockItem, DockLabel } from '@/components/animation/DockAnimation';
-
-import Link from "next/link";
+  Users,
+} from "lucide-react";
+import {
+  Dock,
+  DockIcon,
+  DockItem,
+  DockLabel,
+} from "@/components/animation/DockAnimation";
+import type { Dictionary } from "@/config/dictionaries";
+import { siteConfig } from "@/config/site.config";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const Navbar = () => {
+const items = ([
+  { key: "home", icon: HomeIcon, href: "/" },
+  { key: "services", icon: Layers, href: "/services" },
+  { key: "work", icon: FolderOpen, href: "/projects" },
+  { key: "technologies", icon: Code2, href: "/skills" },
+  { key: "about", icon: Users, href: "/about" },
+  { key: "contact", icon: Mail, href: "/contact" },
+] as const).filter((item) => item.href !== "/projects" || siteConfig.projects.length > 0);
 
-  const data = [
-    {
-      title: 'Home',
-      icon: (
-        <HomeIcon className='h-full w-full ' />
-      ),
-      href: '/',
-    },
-    {
-      title: 'About',
-      icon: (
-        <User className='h-full w-full ' />
-      ),
-      href: '/about',
-    },
-    {
-      title: 'Skills',
-      icon: (
-        <LightbulbIcon className='h-full w-full ' />
-      ),
-      href: '/skills',
-    },
-    {
-      title: 'Education',
-      icon: (
-        <GraduationCap className='h-full w-full ' />
-      ),
-      href: '/education',
-    },
-    {
-      title: 'Projects',
-      icon: (
-        <FolderGit2 className='h-full w-full ' />
-      ),
-      href: '/projects',
-    },
-   
-    {
-      title: 'Contact us',
-      icon: (
-        <Mail className='h-full w-full ' />
-      ),
-      href: '/contact',
-    },
-    {
-      title: 'More',
-      icon: (
-        <MoreHorizontal className='h-full w-full ' />
-      ),
-      href: '/more',
-    },
-  ];
+const Navbar = ({ labels }: { labels: Dictionary["nav"] }) => {
   const [scrolling, setScrolling] = useState(false);
-  const pathname = usePathname()
-  
+  const pathname = usePathname();
+
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 0) {
-        setScrolling(true);
-      } else {
-        setScrolling(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    const handleScroll = () => setScrolling(window.scrollY > 0);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-
   return (
-
-    <div className={`fixed top-3 sm:top-5 right-0 left-0 px-2 sm:px-5 m-auto w-full sm:w-fit bg-transparent z-[+9999999] ${scrolling ? "hidden":"block"}`}>
-    <Dock className='items-end pb-2 sm:pb-3 rounded-full'>
-      {data.map((item, idx) => (
-        <Link href={item.href} key={idx}>
-
-        <DockItem
-          className={cn(
-            "aspect-square rounded-full border border-white/60 bg-slate-200/75 text-slate-800 shadow-sm backdrop-blur-md transition-colors dark:border-neutral-700 dark:bg-neutral-800/80 dark:text-neutral-100",
-            pathname === item.href && "!border-primary-sky bg-white/90 text-[#2f7df4] shadow-md shadow-blue-500/15 dark:bg-neutral-700"
-          )}
+    <div
+      className={cn(
+        "fixed left-0 right-0 top-3 z-[+9999999] m-auto w-full px-2 sm:top-5 sm:w-fit sm:px-5",
+        scrolling ? "hidden" : "block"
+      )}
+    >
+      <Dock label={labels.label} className="items-end pb-2 sm:pb-3">
+        {items.map(({ key, icon: Icon, href }) => (
+          <DockItem
+            key={href}
+            href={href}
+            label={labels[key]}
+            isActive={pathname === href}
+            className={cn(
+              "aspect-square rounded-full border bg-muted text-foreground shadow-md transition-colors",
+              pathname === href &&
+                "!border-primary-sky bg-primary text-primary-foreground"
+            )}
           >
-          <DockLabel >{item.title}</DockLabel>
-          <DockIcon className={cn(pathname === item.href && "text-[#2f7df4]")}>{item.icon}</DockIcon>
-        </DockItem>
-          </Link>
-      ))}
-    </Dock>
+            <DockLabel>{labels[key]}</DockLabel>
+            <DockIcon>
+              <Icon className="h-full w-full" />
+            </DockIcon>
+          </DockItem>
+        ))}
+      </Dock>
     </div>
   );
 };

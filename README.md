@@ -1,60 +1,25 @@
-# Project Portfolio
+# MAS Tech
 
-A simple and Beautiful Porfolio made with Nextjs and Shadcn Ui.
+The website of MAS Tech, a small software studio in Tripoli, Libya: web & mobile apps, tech consulting. Built with Next.js, TypeScript, Tailwind CSS and shadcn/ui.
 
-![Demo](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/u7eq68h0uvs6xqgw3yqe.jpeg)
-
-## Getting Started
-
-First, run the development server:
+## Run it
 
 ```bash
+npm install
+cp .env.sample .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Use `npm run build` and `npm start` for a production build.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Sends contact form messages through Resend |
+| `CONTACT_EMAIL` | Inbox that receives those messages |
+| `NEXT_PUBLIC_SITE_URL` | Full site URL for link previews. Set it before building |
 
-## Configuration
+## Edit the content
 
-This project uses a centralized configuration approach for all personal information. The main configuration file is located at:
-
-```
-src/config/portfolio.config.ts
-```
-
-### Configuration Structure
-
-The configuration file contains the following sections:
-
-- **Basic Information**: Name, title, description, location
-- **Contact Information**: Email and other contact details
-- **Social Media Links**: Links to various social media profiles
-- **SEO Information**: Keywords, metadata, and SEO-related settings
-- **About Information**: Bio, hobbies, and personal details
-- **Skills**: Programming languages, frameworks, tools, and professional roles
-- **Education**: Academic background and qualifications
-- **Projects**: Portfolio of projects with descriptions and links
-- **More Links**: Additional external links and resources
-
-### Customizing Your Portfolio
-
-To personalize the portfolio, simply edit the values in the `portfolio.config.ts` file. All changes will be reflected throughout the site automatically without having to modify multiple files.
-
-Example usage in a component:
-
-```typescript
-import { portfolioConfig } from "@/config/portfolio.config";
-
-// Access configuration values
-const { name, title } = portfolioConfig;
-```
+All texts and services, in English and Arabic, are in `src/config/dictionaries.ts`. Projects, technologies and contact links are in `src/config/site.config.ts`. A contact link left empty is hidden, and an empty project list removes Work from the navigation.
