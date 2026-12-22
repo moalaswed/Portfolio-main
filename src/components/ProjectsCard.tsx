@@ -43,7 +43,7 @@ const ProjectCards: React.FC<ProjectCardProps> = ({
           {value.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors group-hover:border-primary-foreground/30 group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground"
+              className="rounded-full border bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors group-hover:border-[hsl(var(--primary-foreground)/0.3)] group-hover:bg-[hsl(var(--primary-foreground)/0.15)] group-hover:text-primary-foreground"
             >
               {tag}
             </span>
