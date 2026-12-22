@@ -40,6 +40,7 @@ const en = {
   work: {
     heading: "Our work",
     visit: "Visit site",
+    requestDemo: "Request a demo",
   },
   technologies: {
     heading: "Technologies we use",
@@ -114,6 +115,7 @@ const ar: Dictionary = {
   work: {
     heading: "أعمالنا",
     visit: "زيارة الموقع",
+    requestDemo: "اطلب عرضاً تجريبياً",
   },
   technologies: {
     heading: "التقنيات التي نستخدمها",

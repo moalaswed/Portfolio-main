@@ -1,15 +1,33 @@
+import type { Locale } from "@/config/dictionaries";
+
+export type LocalizedText = string | Record<Locale, string>;
+
 export interface Project {
-  title: string;
-  link: string;
-  description?: string;
+  id: string;
+  title: LocalizedText;
+  link?: string;
+  description?: LocalizedText;
   tags: string[];
 }
 
 const projects: Project[] = [
   {
+    id: "fendi-ly",
     title: "FENDI LY",
     link: "https://fendi-ly.vercel.app",
     tags: ["TypeScript"],
+  },
+  {
+    id: "integrated-accounting-system",
+    title: {
+      en: "Integrated Accounting System",
+      ar: "النظام المحاسبي المتكامل",
+    },
+    description: {
+      en: "Offline Windows desktop accounting system with automated double-entry bookkeeping, perpetual inventory, POS, payroll, and PDF/Excel financial reporting over PostgreSQL.",
+      ar: "نظام محاسبي متكامل لسطح المكتب (ويندوز) يعمل دون إنترنت، يدعم القيد المزدوج الآلي، الجرد المستمر، نقاط البيع، الرواتب، والتقارير المالية بصيغ PDF وExcel عبر PostgreSQL.",
+    },
+    tags: ["Flutter", "Dart", "PostgreSQL", "Windows Desktop"],
   },
 ];
 

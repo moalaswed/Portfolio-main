@@ -9,16 +9,33 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import FramerWrapper from "./animation/FramerWrapper";
-import { ArrowUpRight } from "lucide-react";
-import type { Project } from "@/config/site.config";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import type { Locale } from "@/config/dictionaries";
+import type { LocalizedText, Project } from "@/config/site.config";
+
+const resolveText = (text: LocalizedText, locale: Locale) =>
+  typeof text === "string" ? text : text[locale];
 
 interface ProjectCardProps {
   value: Project;
   num: number;
+  locale: Locale;
   visitLabel: string;
+  requestDemoLabel: string;
 }
 
-const ProjectCards: React.FC<ProjectCardProps> = ({ value, num, visitLabel }) => {
+const ProjectCards: React.FC<ProjectCardProps> = ({
+  value,
+  num,
+  locale,
+  visitLabel,
+  requestDemoLabel,
+}) => {
+  const title = resolveText(value.title, locale);
+  const description = value.description
+    ? resolveText(value.description, locale)
+    : undefined;
+
   return (
     <FramerWrapper
       className="flex w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-0.75rem)]"
@@ -30,12 +47,12 @@ const ProjectCards: React.FC<ProjectCardProps> = ({ value, num, visitLabel }) =>
       <Card className="flex w-full flex-col justify-between">
         <div>
           <CardHeader className="pb-4">
-            <CardTitle className="break-words text-xl">{value.title}</CardTitle>
+            <CardTitle className="break-words text-xl">{title}</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
-            {value.description && (
+            {description && (
               <p className="text-sm leading-relaxed text-muted-foreground">
-                {value.description}
+                {description}
               </p>
             )}
             <div className="flex flex-wrap gap-1.5">
@@ -51,16 +68,27 @@ const ProjectCards: React.FC<ProjectCardProps> = ({ value, num, visitLabel }) =>
           </CardContent>
         </div>
         <CardFooter>
-          <Link
-            href={value.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${visitLabel}: ${value.title}`}
-            className={cn(buttonVariants({ size: "sm" }), "flex-1")}
-          >
-            {visitLabel}
-            <ArrowUpRight className="ms-1 h-4 w-4 rtl:-scale-x-100" />
-          </Link>
+          {value.link ? (
+            <Link
+              href={value.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${visitLabel}: ${title}`}
+              className={cn(buttonVariants({ size: "sm" }), "flex-1")}
+            >
+              {visitLabel}
+              <ArrowUpRight className="ms-1 h-4 w-4 rtl:-scale-x-100" />
+            </Link>
+          ) : (
+            <Link
+              href="/contact"
+              aria-label={`${requestDemoLabel}: ${title}`}
+              className={cn(buttonVariants({ size: "sm" }), "flex-1")}
+            >
+              {requestDemoLabel}
+              <ArrowRight className="ms-1 h-4 w-4 rtl:rotate-180" />
+            </Link>
+          )}
         </CardFooter>
       </Card>
     </FramerWrapper>
