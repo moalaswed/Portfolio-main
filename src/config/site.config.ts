@@ -16,7 +16,11 @@ const projects: Project[] = [
     id: "fendi-ly",
     title: "FENDI LY",
     link: "https://fendi-ly.vercel.app",
-    tags: ["TypeScript"],
+    description: {
+      en: "Corporate website, product catalog, and admin dashboard for FENDI Plastic Industry in Libya, showcasing electrical conduits, industrial drums, agricultural supplies, and household products.",
+      ar: "موقع تعريفي وكتالوج منتجات ولوحة تحكم لشركة الفاندي للصناعات البلاستيكية في ليبيا، لعرض التمديدات الكهربائية، البراميل الصناعية، المستلزمات الزراعية، والأدوات المنزلية.",
+    },
+    tags: ["Next.js", "TypeScript", "MariaDB", "Tailwind CSS"],
   },
   {
     id: "integrated-accounting-system",
@@ -37,10 +41,6 @@ const projects: Project[] = [
       ar: "شركة نسر العالمية لتقنية المعلومات",
     },
     link: "https://github.com/moalaswed/nsr-web-v2",
-    linkLabel: {
-      en: "View on GitHub",
-      ar: "عرض على GitHub",
-    },
     description: {
       en: "Bilingual corporate website and content management dashboard for NSR IT International, built with Next.js, TypeScript, Prisma, Three.js, and GSAP animations.",
       ar: "موقع تعريفي ثنائي اللغة ولوحة تحكم لإدارة المحتوى لشركة نسر العالمية لتقنية المعلومات، مبني باستخدام Next.js وTypeScript وPrisma مع رسوميات Three.js وحركات GSAP.",
