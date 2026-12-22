@@ -22,7 +22,7 @@ const projectsPage = async () => {
         {t.nav.work}
       </Badge>
       <Heading>{t.work.heading}</Heading>
-      <div className="flex w-full flex-row flex-wrap gap-4 max-lg:flex-col">
+      <div className="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {siteConfig.projects.map((project, index) => (
           <ProjectCards
             key={project.id}

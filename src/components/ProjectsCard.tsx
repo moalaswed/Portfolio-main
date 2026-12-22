@@ -1,13 +1,4 @@
-import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { buttonVariants } from "./ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import FramerWrapper from "./animation/FramerWrapper";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/config/dictionaries";
@@ -39,61 +30,70 @@ const ProjectCards: React.FC<ProjectCardProps> = ({
     ? resolveText(value.linkLabel, locale)
     : visitLabel;
 
+  const content = (
+    <>
+      <h2 className="break-words text-2xl leading-tight">{title}</h2>
+      {description && (
+        <p className="text-base leading-relaxed text-muted-foreground transition-colors group-hover:text-primary-foreground">
+          {description}
+        </p>
+      )}
+      {value.tags.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {value.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors group-hover:border-primary-foreground/30 group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+      <span className="mt-auto flex items-center gap-2 pt-3 font-medium text-primary transition-colors group-hover:text-primary-foreground">
+        {value.link ? (
+          <>
+            {actionLabel}
+            <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
+          </>
+        ) : (
+          <>
+            {requestDemoLabel}
+            <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+          </>
+        )}
+      </span>
+    </>
+  );
+
+  const cardClassName =
+    "group flex h-full flex-col gap-3 rounded-lg border bg-card p-6 transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+
   return (
     <FramerWrapper
-      className="flex w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-0.75rem)]"
-      y={0}
-      scale={0.8}
-      delay={Math.min(num * 0.1, 0.6)}
-      duration={0.2}
+      className="h-full"
+      y={50}
+      delay={Math.min(0.25 + num * 0.1, 0.6)}
     >
-      <Card className="flex w-full flex-col justify-between">
-        <div>
-          <CardHeader className="pb-4">
-            <CardTitle className="break-words text-xl">{title}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            {description && (
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                {description}
-              </p>
-            )}
-            <div className="flex flex-wrap gap-1.5">
-              {value.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </CardContent>
-        </div>
-        <CardFooter>
-          {value.link ? (
-            <Link
-              href={value.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${actionLabel}: ${title}`}
-              className={cn(buttonVariants({ size: "sm" }), "flex-1")}
-            >
-              {actionLabel}
-              <ArrowUpRight className="ms-1 h-4 w-4 rtl:-scale-x-100" />
-            </Link>
-          ) : (
-            <Link
-              href="/contact"
-              aria-label={`${requestDemoLabel}: ${title}`}
-              className={cn(buttonVariants({ size: "sm" }), "flex-1")}
-            >
-              {requestDemoLabel}
-              <ArrowRight className="ms-1 h-4 w-4 rtl:rotate-180" />
-            </Link>
-          )}
-        </CardFooter>
-      </Card>
+      {value.link ? (
+        <Link
+          href={value.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${actionLabel}: ${title}`}
+          className={cardClassName}
+        >
+          {content}
+        </Link>
+      ) : (
+        <Link
+          href="/contact"
+          aria-label={`${requestDemoLabel}: ${title}`}
+          className={cardClassName}
+        >
+          {content}
+        </Link>
+      )}
     </FramerWrapper>
   );
 };
