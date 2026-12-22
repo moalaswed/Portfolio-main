@@ -35,6 +35,9 @@ const ProjectCards: React.FC<ProjectCardProps> = ({
   const description = value.description
     ? resolveText(value.description, locale)
     : undefined;
+  const actionLabel = value.linkLabel
+    ? resolveText(value.linkLabel, locale)
+    : visitLabel;
 
   return (
     <FramerWrapper
@@ -73,10 +76,10 @@ const ProjectCards: React.FC<ProjectCardProps> = ({
               href={value.link}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${visitLabel}: ${title}`}
+              aria-label={`${actionLabel}: ${title}`}
               className={cn(buttonVariants({ size: "sm" }), "flex-1")}
             >
-              {visitLabel}
+              {actionLabel}
               <ArrowUpRight className="ms-1 h-4 w-4 rtl:-scale-x-100" />
             </Link>
           ) : (

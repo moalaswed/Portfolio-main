@@ -6,6 +6,7 @@ export interface Project {
   id: string;
   title: LocalizedText;
   link?: string;
+  linkLabel?: LocalizedText;
   description?: LocalizedText;
   tags: string[];
 }
@@ -28,6 +29,23 @@ const projects: Project[] = [
       ar: "نظام محاسبي متكامل لسطح المكتب (ويندوز) يعمل دون إنترنت، يدعم القيد المزدوج الآلي، الجرد المستمر، نقاط البيع، الرواتب، والتقارير المالية بصيغ PDF وExcel عبر PostgreSQL.",
     },
     tags: ["Flutter", "Dart", "PostgreSQL", "Windows Desktop"],
+  },
+  {
+    id: "nsr-web-v2",
+    title: {
+      en: "NSR IT International",
+      ar: "شركة نسر العالمية لتقنية المعلومات",
+    },
+    link: "https://github.com/moalaswed/nsr-web-v2",
+    linkLabel: {
+      en: "View on GitHub",
+      ar: "عرض على GitHub",
+    },
+    description: {
+      en: "Bilingual corporate website and content management dashboard for NSR IT International, built with Next.js, TypeScript, Prisma, Three.js, and GSAP animations.",
+      ar: "موقع تعريفي ثنائي اللغة ولوحة تحكم لإدارة المحتوى لشركة نسر العالمية لتقنية المعلومات، مبني باستخدام Next.js وTypeScript وPrisma مع رسوميات Three.js وحركات GSAP.",
+    },
+    tags: ["Next.js", "TypeScript", "Prisma", "Three.js", "Tailwind CSS"],
   },
 ];
 
