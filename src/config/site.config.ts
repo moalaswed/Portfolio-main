@@ -40,7 +40,7 @@ const projects: Project[] = [
       en: "NSR IT International",
       ar: "شركة نسر العالمية لتقنية المعلومات",
     },
-    link: "https://github.com/moalaswed/nsr-web-v2",
+    link: "https://www.nsr.ly/en",
     description: {
       en: "Bilingual corporate website and content management dashboard for NSR IT International, built with Next.js, TypeScript, Prisma, Three.js, and GSAP animations.",
       ar: "موقع تعريفي ثنائي اللغة ولوحة تحكم لإدارة المحتوى لشركة نسر العالمية لتقنية المعلومات، مبني باستخدام Next.js وTypeScript وPrisma مع رسوميات Three.js وحركات GSAP.",
