@@ -47,6 +47,23 @@ const projects: Project[] = [
     },
     tags: ["Next.js", "TypeScript", "Prisma", "Three.js", "Tailwind CSS"],
   },
+  {
+    id: "interior-ministry-vehicle-system",
+    title: {
+      en: "Interior Ministry Vehicle System",
+      ar: "منظومة إدارة مركبات وزارة الداخلية",
+    },
+    link: "https://github.com/moalaswed/Interior-Ministry-Vehicle-System",
+    linkLabel: {
+      en: "View on GitHub",
+      ar: "عرض على GitHub",
+    },
+    description: {
+      en: "Fleet management system built with Laravel and Filament for managing vehicles, drivers, movement permits, maintenance work orders, spare parts inventory, accidents, and PDF/Excel reports.",
+      ar: "منظومة متكاملة لإدارة أسطول المركبات مبنية بـ Laravel وFilament لإدارة المركبات، السائقين، أذونات الحركة، أوامر الصيانة، مخزون قطع الغيار، الحوادث، وتقارير PDF وExcel.",
+    },
+    tags: ["Laravel", "PHP", "Filament"],
+  },
 ];
 
 export const siteConfig = {
