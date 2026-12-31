@@ -15,6 +15,16 @@ export interface Project {
 
 const projects: Project[] = [
   {
+    id: "mas-erp",
+    image: "/projects/mas-erp.webp",
+    title: "MAS ERP",
+    description: {
+      en: "Multi-branch ERP for Windows: sales, barcode POS, inventory, accounting, payroll, and fixed assets. Branch sales devices keep selling offline and sync with a central server when the connection returns.",
+      ar: "نظام ERP متعدد الفروع لويندوز: المبيعات ونقطة البيع بالباركود والمخازن والمحاسبة والرواتب والأصول الثابتة. أجهزة البيع في الفروع تواصل البيع دون إنترنت وتتزامن مع الخادم المركزي عند عودة الاتصال.",
+    },
+    tags: ["Flutter", "Dart", "PostgreSQL", "SQLite", "Windows Desktop"],
+  },
+  {
     id: "fendi-ly",
     image: "/projects/fendi-ly.webp",
     title: "FENDI LY",
