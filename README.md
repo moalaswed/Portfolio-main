@@ -9,23 +9,23 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. To preview the exported site and contact endpoint together, run `npm run preview`.
 
-## Static export and Cloudflare Pages
+## Cloudflare Workers deployment
 
-```bash
-npm run build
-```
+The site exports static files to `out/`. The Worker serves the contact endpoint and static assets using `wrangler.jsonc`. No OpenNext adapter is needed.
 
-The generated site is in `out/`. Connect the GitHub repository to Cloudflare Pages and use these settings.
+For a Git-connected Worker, use these build settings in Cloudflare Workers Builds.
 
 | Setting | Value |
 |---|---|
 | Production branch | `main` |
 | Build command | `npm run build` |
-| Build output directory | `out` |
+| Deploy command | `npx wrangler deploy` |
 
-The `functions/` directory provides the contact form endpoint on Cloudflare Pages. Set `RESEND_API_KEY` and `CONTACT_EMAIL` as Pages environment variables for the function. Set `NEXT_PUBLIC_SITE_URL` to the full public site URL before building for link previews. The contact form requires the Pages function, so it will not send mail when serving `out/` with a plain static server or running only `next dev`.
+Remove any OpenNext build or deploy command from the Cloudflare dashboard. Alternatively, run `npm run deploy` locally with a configured Cloudflare account.
+
+Set `RESEND_API_KEY` and `CONTACT_EMAIL` as Worker runtime variables/secrets for the contact endpoint. Set `NEXT_PUBLIC_SITE_URL` to the full public site URL in the build environment for link previews. The email sender currently uses Resend's onboarding address, which is subject to Resend's recipient restrictions.
 
 Language selection is saved in the visitor's browser. The static HTML and page metadata default to English.
 
