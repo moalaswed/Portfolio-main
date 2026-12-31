@@ -32,6 +32,17 @@ const ProjectCards: React.FC<ProjectCardProps> = ({
 
   const content = (
     <>
+      {value.image && (
+        <img
+          src={value.image}
+          alt=""
+          width={1200}
+          height={750}
+          loading="lazy"
+          decoding="async"
+          className="mb-1 aspect-[16/10] w-full rounded-md border object-cover transition-colors group-hover:border-[hsl(var(--primary-foreground)/0.3)]"
+        />
+      )}
       <h2 className="break-words text-2xl leading-tight">{title}</h2>
       {description && (
         <p className="text-base leading-relaxed text-muted-foreground transition-colors group-hover:text-primary-foreground">

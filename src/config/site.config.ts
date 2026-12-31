@@ -8,12 +8,15 @@ export interface Project {
   link?: string;
   linkLabel?: LocalizedText;
   description?: LocalizedText;
+  // Preview image under public/, 16:10
+  image?: string;
   tags: string[];
 }
 
 const projects: Project[] = [
   {
     id: "fendi-ly",
+    image: "/projects/fendi-ly.webp",
     title: "FENDI LY",
     link: "https://fendi-ly.vercel.app",
     description: {
@@ -24,6 +27,7 @@ const projects: Project[] = [
   },
   {
     id: "integrated-accounting-system",
+    image: "/projects/integrated-accounting-system.webp",
     title: {
       en: "Integrated Accounting System",
       ar: "النظام المحاسبي المتكامل",
@@ -36,6 +40,7 @@ const projects: Project[] = [
   },
   {
     id: "nsr-web-v2",
+    image: "/projects/nsr-web-v2.webp",
     title: {
       en: "NSR IT International",
       ar: "شركة نسر العالمية لتقنية المعلومات",
@@ -49,6 +54,7 @@ const projects: Project[] = [
   },
   {
     id: "interior-ministry-vehicle-system",
+    image: "/projects/interior-ministry-vehicle-system.webp",
     title: {
       en: "Interior Ministry Vehicle System",
       ar: "منظومة إدارة مركبات وزارة الداخلية",
