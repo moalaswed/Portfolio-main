@@ -1,27 +1,15 @@
 "use client";
 
 import { Globe } from "lucide-react";
-import { useRouter } from "next/navigation";
 import type { Locale } from "@/config/dictionaries";
+import { useLocale } from "./LocaleProvider";
 
-interface LanguageToggleProps {
-  /** The language the button switches to */
-  target: Locale;
-  label: string;
-}
-
-const LanguageToggle = ({ target, label }: LanguageToggleProps) => {
-  const router = useRouter();
-
-  const switchLanguage = () => {
-    document.cookie = `locale=${target}; path=/; max-age=31536000; samesite=lax`;
-    router.refresh();
-  };
-
+export default function LanguageToggle({ target, label }: { target: Locale; label: string }) {
+  const { setLocale } = useLocale();
   return (
     <button
       type="button"
-      onClick={switchLanguage}
+      onClick={() => setLocale(target)}
       lang={target}
       aria-label={label}
       title={label}
@@ -30,6 +18,4 @@ const LanguageToggle = ({ target, label }: LanguageToggleProps) => {
       <Globe className="h-5 w-5" />
     </button>
   );
-};
-
-export default LanguageToggle;
+}

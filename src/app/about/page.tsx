@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
+"use client";
+
 import FramerWrapper from "@/components/animation/FramerWrapper";
 import Heading from "@/components/Heading";
 import { Badge } from "@/components/ui/badge";
 import { Users } from "lucide-react";
-import { getDictionary } from "@/lib/locale";
+import { useLocale } from "@/components/LocaleProvider";
 
-export const generateMetadata = async (): Promise<Metadata> => ({
-  title: (await getDictionary()).nav.about,
-});
-
-const aboutPage = async () => {
-  const t = await getDictionary();
+const AboutPage = () => {
+  const { t } = useLocale();
 
   return (
     <div className="relative flex w-full flex-col items-start gap-5">
@@ -28,4 +25,4 @@ const aboutPage = async () => {
   );
 };
 
-export default aboutPage;
+export default AboutPage;

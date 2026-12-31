@@ -1,11 +1,13 @@
+"use client";
+
 import HeroImage from "@/components/HeroImage";
 import HeroTexts from "@/components/HeroTexts";
 import SocialLinks from "@/components/SocialLinks";
 import FramerWrapper from "@/components/animation/FramerWrapper";
-import { getDictionary } from "@/lib/locale";
+import { useLocale } from "@/components/LocaleProvider";
 
-export default async function Home() {
-  const t = await getDictionary();
+export default function Home() {
+  const { t } = useLocale();
 
   return (
     <>

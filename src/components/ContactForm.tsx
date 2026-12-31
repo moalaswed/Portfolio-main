@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition, type FormEvent } from "react";
+import { useEffect, useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,7 +14,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "./ui/button";
-import { SendEmail } from "./SendEmail";
+
 import type { Dictionary } from "@/config/dictionaries";
 
 interface ContactFormProps {
@@ -27,6 +27,11 @@ interface ContactFormProps {
 const ContactForm = ({ t, services, selected = "" }: ContactFormProps) => {
   const router = useRouter();
   const [error, setError] = useState("");
+  const [service, setService] = useState(selected);
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("service");
+    if (requested && services.some((item) => item.id === requested)) setService(requested);
+  }, [services]);
   const [isPending, startTransition] = useTransition();
 
   // onSubmit instead of action: React resets action forms, which would erase the message on failure
@@ -36,8 +41,8 @@ const ContactForm = ({ t, services, selected = "" }: ContactFormProps) => {
     setError("");
     startTransition(async () => {
       try {
-        const result = await SendEmail(formData);
-        if (result.error) setError(result.error);
+        const response = await fetch("/api/contact", { method: "POST", body: formData });
+        if (!response.ok) setError(t.failed);
         else router.push("/");
       } catch {
         setError(t.failed);
@@ -80,7 +85,8 @@ const ContactForm = ({ t, services, selected = "" }: ContactFormProps) => {
             <select
               id="service"
               name="service"
-              defaultValue={selected}
+              value={service}
+              onChange={(event) => setService(event.target.value)}
               className="h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <option value="">{t.generalQuestion}</option>

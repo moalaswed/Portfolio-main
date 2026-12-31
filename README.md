@@ -1,25 +1,34 @@
 # MAS Tech
 
-The website of MAS Tech, a small software studio in Tripoli, Libya: web & mobile apps, tech consulting. Built with Next.js, TypeScript, Tailwind CSS and shadcn/ui.
+The website of MAS Tech, a small software studio in Tripoli, Libya. Built with Next.js, TypeScript, Tailwind CSS and shadcn/ui.
 
-## Run it
+## Local development
 
 ```bash
 npm install
-cp .env.sample .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. Use `npm run build` and `npm start` for a production build.
+Open http://localhost:3000.
 
-## Environment variables
+## Static export and Cloudflare Pages
 
-| Variable | Purpose |
+```bash
+npm run build
+```
+
+The generated site is in `out/`. Connect the GitHub repository to Cloudflare Pages and use these settings.
+
+| Setting | Value |
 |---|---|
-| `RESEND_API_KEY` | Sends contact form messages through Resend |
-| `CONTACT_EMAIL` | Inbox that receives those messages |
-| `NEXT_PUBLIC_SITE_URL` | Full site URL for link previews. Set it before building |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+
+The `functions/` directory provides the contact form endpoint on Cloudflare Pages. Set `RESEND_API_KEY` and `CONTACT_EMAIL` as Pages environment variables for the function. Set `NEXT_PUBLIC_SITE_URL` to the full public site URL before building for link previews. The contact form requires the Pages function, so it will not send mail when serving `out/` with a plain static server or running only `next dev`.
+
+Language selection is saved in the visitor's browser. The static HTML and page metadata default to English.
 
 ## Edit the content
 
-All texts and services, in English and Arabic, are in `src/config/dictionaries.ts`. Projects, technologies and contact links are in `src/config/site.config.ts`. A contact link left empty is hidden, and an empty project list removes Work from the navigation.
+Texts and services in English and Arabic are in `src/config/dictionaries.ts`. Projects, technologies and contact links are in `src/config/site.config.ts`. A contact link left empty is hidden, and an empty project list removes Work from the navigation.

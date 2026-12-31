@@ -1,18 +1,15 @@
-import type { Metadata } from "next";
+"use client";
+
 import FramerWrapper from "@/components/animation/FramerWrapper";
 import Heading from "@/components/Heading";
 import { Badge } from "@/components/ui/badge";
 import { Code2 } from "lucide-react";
 import SkillsFooter from "@/components/SkillsFooter";
 import { siteConfig } from "@/config/site.config";
-import { getDictionary } from "@/lib/locale";
+import { useLocale } from "@/components/LocaleProvider";
 
-export const generateMetadata = async (): Promise<Metadata> => ({
-  title: (await getDictionary()).nav.technologies,
-});
-
-const technologiesPage = async () => {
-  const t = await getDictionary();
+const TechnologiesPage = () => {
+  const { t } = useLocale();
 
   return (
     <div className="relative flex w-full flex-col items-start gap-5">
@@ -48,4 +45,4 @@ const technologiesPage = async () => {
   );
 };
 
-export default technologiesPage;
+export default TechnologiesPage;

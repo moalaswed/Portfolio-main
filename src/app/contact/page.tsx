@@ -1,24 +1,15 @@
-import type { Metadata } from "next";
+"use client";
+
 import FramerWrapper from "@/components/animation/FramerWrapper";
 import Heading from "@/components/Heading";
 import { Badge } from "@/components/ui/badge";
 import { Mail } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
-import { getDictionary } from "@/lib/locale";
+import { useLocale } from "@/components/LocaleProvider";
 
-export const generateMetadata = async (): Promise<Metadata> => ({
-  title: (await getDictionary()).nav.contact,
-});
-
-const contactPage = async ({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string | string[] }>;
-}) => {
-  const { service } = await searchParams;
-  const t = await getDictionary();
+const ContactPage = () => {
+  const { t } = useLocale();
   const services = t.services.items;
-  const selected = services.find((item) => item.id === service);
 
   return (
     <div className="relative flex w-full flex-col items-start gap-5">
@@ -32,7 +23,6 @@ const contactPage = async ({
           <ContactForm
             t={t.contact}
             services={services}
-            selected={selected?.id}
           />
         </FramerWrapper>
       </div>
@@ -40,4 +30,4 @@ const contactPage = async ({
   );
 };
 
-export default contactPage;
+export default ContactPage;

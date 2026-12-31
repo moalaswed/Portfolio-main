@@ -1,19 +1,15 @@
-import type { Metadata } from "next";
+"use client";
+
 import Heading from "@/components/Heading";
 import { Badge } from "@/components/ui/badge";
 import { FolderOpen } from "lucide-react";
 import ProjectCards from "@/components/ProjectsCard";
 import { siteConfig } from "@/config/site.config";
-import { dictionaries } from "@/config/dictionaries";
-import { getDictionary, getLocale } from "@/lib/locale";
 
-export const generateMetadata = async (): Promise<Metadata> => ({
-  title: (await getDictionary()).nav.work,
-});
+import { useLocale } from "@/components/LocaleProvider";
 
-const projectsPage = async () => {
-  const locale = await getLocale();
-  const t = dictionaries[locale];
+const ProjectsPage = () => {
+  const { locale, t } = useLocale();
 
   return (
     <div className="relative flex w-full flex-col items-start gap-5">
@@ -38,4 +34,4 @@ const projectsPage = async () => {
   );
 };
 
-export default projectsPage;
+export default ProjectsPage;
